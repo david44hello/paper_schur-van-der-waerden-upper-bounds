@@ -1,0 +1,563 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Meng's Factorial Upper Bounds for Schur--van der Waerden Numbers and Moduli Improve by an Exponential Factor as t Grows},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\SW}{\mathrm{SW}}
+
+\title[Exponential savings for Schur--van der Waerden bounds]{Meng's Factorial Upper Bounds for Schur--van der Waerden Numbers and Moduli Improve by an Exponential Factor as~$t$~Grows}
+\author{Dave Goel}
+\subjclass[2020]{Primary 05D10; Secondary 11B25, 11B75}
+\keywords{Schur--van der Waerden numbers, sum-free sets, arithmetic progressions, cyclic groups, Ramsey theory, gap divisibility, cyclic hitting sets}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25799444}{December 30, 2026, 16:40 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/NLWKN.QCVWC}{mathpreprints.org/NLWKN.QCVWC}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+For $t\ge 3$, let $\mathrm{SW}(t)$ be the least interval length forcing a red Schur triple (allowing equal summands) or a blue $t$-term arithmetic progression of positive step, and let $M(t)$ be the largest cyclic modulus admitting a sum-free set that meets every $t$-term progression of nonzero step (allowing repeated residues). We prove asymptotic improvements to Meng's factorial upper bounds for both quantities ($3t\cdot t!$ and $2^{r+1}r!$, respectively, with $r=\lfloor t/2\rfloor$). For intervals, gap counting and translate averaging yield an upper bound valid for every $t\ge 3$ with asymptotic ratio $\exp(-(\log(3/2)-1/3)t+O(\log t))$ to Meng's bound, and for $t\ge 200{,}000$ gap divisibility across a box of scales gives an upper bound with asymptotic ratio $\exp(-(\log(5/3)-2/5)t+O(\log t))$. For cyclic groups, a polynomial identity on roots of unity shows that for $t\ge 3$ every set meeting all $t$-term progressions of nonzero step modulo $q\ge 2$ has density at least $2/(t+1)$ unless $q$ is a squarefree product of primes in $((t+1)/2,t]$; its prime-square case gives an independent proof of the known exact minimum $2p-1$ for $p$-term progressions modulo $p^2$. Combining this whole-group density bound with Meng's signed grouping and translate averaging gives an upper bound valid for every $t\ge 3$ with asymptotic ratio $\exp(-(\log 2-1/2)r+O(\log t))$ relative to $2^{r+1}r!$, improving asymptotically on the earlier saving coefficients $\log(3/2)-1/3$ and $\log(5/3)-2/5$, while all general upper estimates remain of factorial order. Separately at length $16$, an explicit finite-field coefficient calculation for $66$ moduli paired with the two-state recurrence for the final multiplier lowers the cyclic upper bound to $M(16)\le 1{,}525{,}346$, improving on $1{,}857{,}683$ in version~2, $4{,}113{,}191$ in version~1, and $17{,}017{,}969$ from Meng's recurrence, without determining $M(16)$ or $\mathrm{SW}(16)$.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/NLWKN.QCVWC}{mathpreprints.org/NLWKN.QCVWC} and \href{https://github.com/david44hello/paper_schur-van-der-waerden-upper-bounds/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-30, 16:40 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25799444}{doi:10.5281/zenodo.25799444} (latest \href{https://doi.org/10.5281/zenodo.25799443}{25799443}) \textperiodcentered{} \href{https://github.com/david44hello/paper_schur-van-der-waerden-upper-bounds/tree/v1}{GitHub v1}
+\item \textbf{2026-12-30, 20:00 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25806074}{doi:10.5281/zenodo.25806074} \textperiodcentered{} \href{https://github.com/david44hello/paper_schur-van-der-waerden-upper-bounds/tree/v2}{GitHub v2}
+\item \textbf{2026-12-31, 15:30 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25838221}{doi:10.5281/zenodo.25838221} \textperiodcentered{} \href{https://github.com/david44hello/paper_schur-van-der-waerden-upper-bounds/tree/v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_schur-van-der-waerden-upper-bounds/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+Fix an integer $t\ge 3$, and write $[N]=\{1,\ldots,N\}$ and $G_q=\Z/q\Z$ for $q\ge 2$. A set $A$ is \emph{sum-free} if no $x,y,z\in A$ satisfy $x+y=z$, including the case $x=y$. Call $A$ a \emph{hitting set} if it meets every $t$-term arithmetic progression in the ambient set: in an interval $[N]$ we require positive common difference, whereas in $G_q$ we test every list $u, u+d, \ldots, u+(t-1)d$ with $u,d\in G_q$ and $d\ne 0$, allowing repeated residues whenever the additive order of $d$ is less than $t$. For $t\ge 2$ and $q\ge 2$, write $\tau(q,t)$ for the minimum size of a hitting set in $G_q$ (imposing no sum-free restriction). Coloring $A$ red and its complement blue avoids a red Schur triple and a blue $t$-term progression precisely when $A$ is a sum-free hitting set. We call elements of $A$ \emph{marks}.
+
+Following Meng~\cite[\S1]{M}, let $\SW(t)$ be the least integer $N\ge 1$ for which $[N]$ has no sum-free hitting set, and let $M(t)$ be the greatest integer $q\ge 2$ for which $G_q$ has one. The singleton $\{1\}$ works modulo $2$, and repeating an admissible cyclic coloring modulo $q$ yields an admissible coloring on $[q(t-1)]$, since every $t$-term progression in $[q(t-1)]$ has step less than $q$.
+
+Buehler~\cite{B} determined $\SW(t)$ through $t=12$ and asked in~\cite[\S6, Questions~3 and~4]{B} whether $\SW(t)$ is bounded above by a polynomial in $t$ and how fast $M(t)$ grows. Given the checked finite exclusions reported in~\cite{G}, the values are $\SW(13)=350$, $\SW(14)=379$, $\SW(15)=576$, $M(13)=M(14)=29$, and $M(15)=41$ (the cyclic values follow from the interval exclusions together with admissible cyclic witnesses modulo $29$ and $41$); the present proof is independent of them. On the asymptotic side, a construction of Draitsev answered Buehler's Question~3 negatively (ruling out a polynomial upper bound), as Meng~\cite{M} explains, and Meng~\cite[Theorems~1 and~3]{M} refined it to the superpolynomial lower bound $\log M(t)\gg (\log t)^2$ while proving the factorial upper bounds
+\[
+ \SW(t)\le 3t\cdot t!,\qquad M(t)< 2^{r+1}r!\qquad (r=\lfloor t/2\rfloor)
+\]
+by a signed vertex-grouping recurrence~\cite[Lemma~2 and~\S2]{M}. For related context on hitting arithmetic progressions in intervals rather than cyclic groups, see Korsky~\cite{K}; that interval problem forbids wraparound, and no result from~\cite{K} is used here.
+
+The present paper uses no computational search or prior SAT premise, and builds directly on Meng's signed vertex-grouping recurrence~\cite[Lemma~2 and~\S2]{M} (keeping his multiplier ranges, signs, and grouping). We improve both of Meng's factorial upper bounds asymptotically by an exponential factor in $t$, establish a general whole-group density bound for cyclic hitting sets via a polynomial identity on roots of unity, and sharpen the numerical upper bound on $M(16)$:
+\begin{itemize}[leftmargin=1.5em]
+\item For all $t\ge 3$ (established in version~1), gap counting and translate averaging replace roughly the top one third of the multiplier indices ($n=t$ on intervals, $n=r=\lfloor t/2\rfloor$ on cyclic groups), giving upper bounds valid for every $t\ge 3$ with asymptotic ratio $\exp(-(\log(3/2)-1/3)n+O(\log t))$ to Meng's upper bounds $3t\cdot t!$ and $2^{r+1}r!$~\cite[Theorem~1]{M}.
+\item For $t\ge 200{,}000$ (added in version~2), gap-divisibility inequalities over a scale box allow translate averaging for asymptotically two fifths of the multiplier indices, giving upper bounds for $t\ge 200{,}000$ that improve the asymptotic logarithmic ratio coefficient from $-(\log(3/2)-1/3)\approx -0.07213$ to $-(\log(5/3)-2/5)\approx -0.11083$.
+\item For cyclic groups (added in version~3), a polynomial identity on roots of unity yields whole-group hitting density $\tau(q,t)/q\ge 2/(t+1)$ outside explicit squarefree orders (Theorem~\ref{hit}). Combining this bound with Meng's grouping and translate averaging removes the subgroup-index factor and gives an upper bound on $M(t)$ valid for every $t\ge 3$ whose asymptotic logarithmic ratio coefficient relative to Meng's $2^{r+1}r!$ improves to $-(\log 2-1/2)\approx -0.19315$, without improving the interval bound.
+\item Separately at length $16$, checking $66$ explicit finite-field polynomial coefficients (fully specified by a recurrence in Section~\ref{sec:sixteen}) and applying the two-state recurrence for the final multiplier gives $M(16)\le 1{,}525{,}346$, improving on $1{,}857{,}683$ in version~2, $4{,}113{,}191$ in version~1, and $17{,}017{,}969$ from Meng's recurrence~\cite[Lemma~2]{M}.
+\end{itemize}
+Here and throughout, $\log$ denotes the natural logarithm. Because $\log 2-1/2 > \log(5/3)-2/5 > \log(3/2)-1/3 > 0$, all three families of savings are genuinely exponential relative to Meng's bounds, though all resulting general estimates still grow factorially and leave a wide gap to Meng's lower bound $\log M(t)\gg (\log t)^2$.
+
+For positive integers $n,\ell$ and a real number $u>0$, define
+\[
+ b=\min\{n,\lfloor u/\ell\rfloor\},\qquad
+ F(n,\ell,u)=\ell^b b!\,u^{n-b}.
+\]
+
+\begin{theorem}\label{main}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item For every integer $t\ge 3$, put $r=\lfloor t/2\rfloor$ and $c_1=2(t+1)/3$. Then
+\[
+ \SW(t)\le 4t^4\left\lceil 3F(t,1,c_1(1+1/t))\right\rceil,
+ \qquad M(t)\le 2t\,F(r,2,c_1).
+\]
+With $n=t$ for intervals and $n=r$ for cyclic groups, the ratio of these estimates to Meng's bounds $3t\cdot t!$ and $2^{r+1}r!$ is $\exp(-(\log(3/2)-1/3)n+O(\log t))$.
+\item Put $K=4096$ and $W=30^{K-1}$. For every integer $t\ge 200{,}000$, put $r=\lfloor t/2\rfloor$ and $c_2=3t/5$. Then
+\[
+ \SW(t)\le 4t^4W\left\lceil 3F(t,1,c_2(1+1/t))\right\rceil,
+ \qquad M(t)\le 2t\,F(r,2,c_2).
+\]
+With $n=t$ for intervals and $n=r$ for cyclic groups, the ratio of these estimates to Meng's bounds $3t\cdot t!$ and $2^{r+1}r!$ is $\exp(-(\log(5/3)-2/5)n+O(\log t))$.
+\item For every integer $t\ge 3$, put $r=\lfloor t/2\rfloor$ and $C=(t+1)/2$. Then
+\[
+ M(t)\le B(t):=\max\left\{t^{t/4+1},\ 2\prod_{s=1}^r\min(2s,C)\right\}
+ =\max\left\{t^{t/4+1},\ 2F(r,2,C)\right\},
+\]
+and as $t\to\infty$,
+\[
+ \log\left(\frac{B(t)}{2^{r+1}r!}\right)=-(\log 2-1/2)r+O(\log t).
+\]
+\item Separately,
+\[
+ M(16)\le 1{,}525{,}346.
+\]
+\end{enumerate}
+\end{theorem}
+
+The constant $W=30^{4095}$ is very large, and the validity threshold $t\ge 200{,}000$ in part~(2) is not a crossover point: at $t=200{,}000$ the interval bound in~(2) still exceeds the bound in~(1), and the improvement of~(2) over~(1) is asymptotic. Whenever multiple bounds apply, one may take their minimum; similarly, at small $t$ the prefactors can make the general formulas weaker than Meng's bounds. Neither the exact growth rate of $\SW(t)$ or $M(t)$ nor the values of $M(16)$ and $\SW(16)$ are determined by these bounds.
+
+Part~(3) of Theorem~\ref{main} is driven by the following whole-group density bound for unconstrained cyclic hitting sets (requiring no sum-free hypothesis).
+
+\begin{theorem}\label{hit}
+For every integer $t\ge 3$ and every integer $q\ge 2$,
+\[
+ \frac{\tau(q,t)}{q}\ge\frac{2}{t+1}
+\]
+unless $q$ is squarefree and all of its prime divisors lie in $((t+1)/2,t]$. Moreover, for every prime $p$ (including $p=2$), $\tau(p^2,p)=2p-1$; this exact prime-square equality is a known theorem of Halbeisen and Halbeisen~\cite[Theorem~2.5]{H} (stated there in complementary form), obtained here by an independent polynomial argument.
+\end{theorem}
+
+The exception in Theorem~\ref{hit} matters: at $q=t=p$ for an odd prime $p$, a single point meets every $p$-term progression of nonzero step. We make no assertion that every squarefree order built from primes in $((t+1)/2,t]$ violates the density bound $2/(t+1)$.
+
+During the preparation and submission of version~3, we learned that Halbeisen and Halbeisen~\cite{H} had already determined the exact prime-square minimum for cyclic progressions of prime length. Our independent proof gives bounds for a range of progression lengths and improves the upper bound on the largest sum-free cyclic modulus. Specifically, Theorem~2.5 of~\cite{H} establishes that the maximum size of a subset of $\Z/p^2\Z$ avoiding all non-constant $p$-term arithmetic progressions is $(p-1)^2$, which by complementation is equivalent to the $t=p$ case $\tau(p^2,p)=2p-1$ of our prime-square bound; their proof embeds an affine plane of order $p$ among the progressions and invokes the Jamison and Brouwer--Schrijver blocking-set bound. Here we deduce $t\,\tau(p^2,t)\ge 2p^2-p$ for all $p\le t<2p$ from a polynomial identity on roots of unity, pair it with an affine-image bound at prime orders to prove Theorem~\ref{hit}, and apply that general density estimate to sum-free hitting sets to obtain the improved upper bound on $M(t)$ in Theorem~\ref{main}(3), alongside the separate finite-field calculation for $M(16)$ in Theorem~\ref{main}(4) and the interval bounds in Theorem~\ref{main}(1)--(2). Conversely, Halbeisen and Halbeisen~\cite{H} also establish exact values for progression-free sets at length $n$ modulo $n$, multiplicative lower bounds, the maximum progression-free size $8$ for length $3$ modulo $27$, and ask in their Section~3 whether the maximum progression-free size for $p$-term progressions modulo $p^3$ equals $(p-1)^3$ for primes $p>3$.
+
+\section*{Idea of the proof}
+The proof combines five elementary ingredients:
+\begin{enumerate}[leftmargin=1.8em]
+\item \emph{Finding one dense progression or coset for all $t\ge 3$ (Section~\ref{dense}).} A hitting set $A$ trivially has density at least $1/t$ on blocks of length $t$, but summing gap lengths between consecutive marks across step sizes $d$ gives stronger information: a gap of length $j$ at step $d$ joins two marks at distance $jd$, so varying $d$ traces endpoints along a progression of step $j$. Optimizing a linear-plus-excess bound on the gap counts forces at least one $D$-term progression (in $[N]$ with $N=4t^2D$, counting positions outside $[N]$ as unmarked) or, for $q>t$, one coset of a subgroup $wG_q$ (in $G_q$) to have red density strictly exceeding $1/c_1=3/(2(t+1))$ (while orders $q\le t$, including $q=2$, are handled trivially by the final bound).
+\item \emph{Hybridizing grouping with translate averaging (Section~\ref{rec}).} In Meng's Ramsey recurrence~\cite[Lemma~2 and~\S2]{M}, building the bound up from $s=0$, when $s$ multiplier indices remain available each grouping step gives $|B|\le 1+\ell s P$ (with $\ell=1$ on intervals and $\ell=2$ on cyclic groups). Using a dense progression, coset, or the whole group of density at least $1/c$, we can alternatively eliminate any available index $j$ by choosing a uniform translate $z$ and retaining vertices $x$ with $jx+z\in A$; sum-freeness excludes $j$ on every difference within the retained set at a fixed factor $u\approx c$ instead of $\ell s$. Applying grouping while $\ell s\le u$ and switching to averaging for the remaining steps establishes Theorem~\ref{main}(1) when applied to $c_1=2(t+1)/3$ ($W=1$).
+\item \emph{Pushing the interval and coset density above $5/(3t)$ via gap divisibility (Sections~\ref{sec:weights} and~\ref{sec:div-density}).} First-return gaps at different steps obey divisibility constraints: multiplying the step by $a\in\{2,3,5\}$ maps a length-$aj$ gap into a length-$j$ gap. In $G_q$ (when $\gcd(q,30)=1$) this gives $p_{aj}\le p_j$; on intervals $[N]$ with $N=4t^2WD$, averaging over a box $\mathcal B=\{2^i3^k5^l:0\le i,k,l<K\}$ of scales pays only one face ($1/K$) per prime. A finite transfer table and induction along $5$-smooth numbers (Lemma~\ref{lem:weighted}) force density exceeding $1/c_2=5/(3t)$ for all $t\ge 200{,}000$, proving Theorem~\ref{main}(2).
+\item \emph{Polynomial identity on roots of unity and whole-group cyclic density (Section~\ref{sec:poly-cyclic}).} For any prime power $q=p^k$, if $A\subseteq G_q$ meets $u+dS$ for every $u\in G_q$ and $d\in G_q\setminus\{0\}$, then fixing $Z$ to be a primitive $q$th root of unity makes $(Y-1)\prod_{s\in S}\prod_{a\in A}(XY^s-Z^a)$ vanish on the $(X,Y)$-grid of $q$th roots of unity (with $(Y-1)$ removing step zero), forcing $y\prod_{s\in S}(x+sy)^{|A|}=0$ in $\F_p[x,y]/(x^q,y^q)$ (Lemma~\ref{grid}). At prime orders $q=p$, for $S,A\subseteq\F_p$ of sizes $b=|S|$ and $c=|A|$ with $1\le b,c<p$, comparing formal derivatives yields $bc+\min(b,c)\ge 2p$ whenever every invertible affine image of $S$ meets $A$ (Lemma~\ref{prime}). At prime squares $q=p^2$ with $p\le t<2p$, extracting $(x^p-xy^{p-1})^p$ leaves a surviving monomial unless $t\,\tau(p^2,t)\ge 2p^2-p$ (Lemma~\ref{square}), recovering Halbeisen and Halbeisen's $\tau(p^2,p)=2p-1$ at $t=p$. Passing density bounds from cosets of prime or prime-square divisors to the whole group $G_q$ proves Theorem~\ref{hit}, and whole-group translate averaging (avoiding the subgroup-index factor $t$) proves Theorem~\ref{main}(3).
+\item \emph{A finite-field coefficient calculation at length $16$ (Section~\ref{sec:sixteen}).} Taking $C_*=89/11$ and $S=\{-15,-13,\ldots,15\}$, we exclude hitting sets of size $n_m=\lfloor(11m-1)/89\rfloor$ on $61$ prime moduli and $5$ prime-square moduli by exhibiting a nonzero coefficient of $x^{16n-j}y^{j+1}$ in $\F_p$ via an explicit finite recurrence. This forces whole-group density $|A|/q\ge 11/89$ outside divisors of $Q=11\cdot 13\cdot 17\cdot 41\cdot 73$; resuming sum-freeness rules out $Q$ by grouping and averaging at density $2/17$, and feeding $C_*=89/11$ into the two-state recurrence for the final multiplier $8$ yields $M(16)\le V_7=1{,}525{,}346$.
+\end{enumerate}
+
+\section{Finding one dense progression}\label{dense}
+A partition into blocks of length $t$ forces density at least $1/t$ when $t$ divides the interval length. The other steps give more information. A gap of length $j$ in the order of step $d$ joins two marks at distance $jd$. Fixing $j$ and varying $d$ makes the possible endpoints a progression of step $j$.
+
+\begin{lemma}\label{gaps}
+Let $t\ge 3$ and $D\ge 1$ be integers, and put $N=4t^2D$. Suppose $A\subseteq[N]$ meets every $t$-term progression of positive step at most $D$ in $[N]$. Then for some integer $a$ and some $w\in[t]$,
+\[
+  \#\{i:0\le i<D,\ a+wi\in A\}>D/c_1,\qquad c_1=2(t+1)/3.
+\]
+Here and below indices are integers, and positions outside $[N]$ do not belong to $A$.
+\end{lemma}
+\begin{proof}
+Mark the elements of $A$. Write $H$ for the maximum count in the conclusion and $\alpha=H/D$. Partitioning $[N]$ into consecutive blocks of size $D$ gives $|A|\le\alpha N$.
+
+For each $d\in[D]$, read $[N]$ in its $d$ separate residue classes modulo $d$, in increasing order within each class. Each class has at least $t$ positions. Count gaps in steps of size $d$ between consecutive marks in the same class. All gaps have length at most $t$. A class with $m$ positions loses at most $t-1$ positions at either end before the first mark and after the last, so its gaps have total length at least $m-(2t-1)$.
+
+Let $G_j$ count the gaps of length $j$ over all these steps. There are at most $|A|$ gaps per step. For each starting mark $x$ and fixed $j$, as $d$ varies over $1,\ldots,D$, the possible endpoints $x+j, x+2j, \ldots, x+jD$ form a $D$-term progression of step $j$, so at most $H$ choices of $d$ have $x+jd\in A$. Consequently
+\[
+ \sum_{j=1}^t jG_j\ge D(N-2tD),\qquad
+ \sum_{j=1}^t G_j\le D|A|,\qquad G_j\le H|A|.
+\]
+Choose a nearest integer $k$ to $t+\tfrac12-c_1$ (if $t+\tfrac12-c_1$ is a half-integer, either nearest integer works), so $0\le k\le t$, and put $Q=(t-k)(t-k+1)/2$. Bounding the first $k$ units of each gap by the count of all gaps and then summing the excess gives
+\[
+ D(N-2tD)\le kD|A|+\sum_{j=k+1}^{t}(j-k)H|A|.
+\]
+Thus $1-1/(2t)\le k\alpha+Q\alpha^2$. But
+\[
+ c_1^2-kc_1-Q=\frac{c_1}{2}+\frac18-\frac12(t+\tfrac12-k-c_1)^2\ \ge\ \frac{c_1}{2}.
+\]
+If $\alpha\le 1/c_1$, the right side of the density inequality is at most $1-1/(2c_1)<1-1/(2t)$, since $t\ge 3$. This proves the lemma.
+\end{proof}
+
+\noindent\textbf{Cyclic consequence.}
+For a hitting set $A\subseteq G_q$ with $q>t$, there is a coset of some $wG_q$, $1\le w\le t$, on which its relative density exceeds $1/c_1$. Write $\alpha$ for the largest such density (which includes the density $|A|/q$ of the whole group by taking $w=1$), and let $k$ and $Q$ be as in the proof of Lemma~\ref{gaps}. Count gaps around each cycle for all $q-1$ nonzero steps, closing each cycle back to its first mark. Even a cycle with a single mark contributes one gap. Each gap has length at most $t$. There are $(q-1)|A|$ gaps of total length $q(q-1)$. For a starting mark $x$ there are at most $q\alpha-1$ nonzero steps with $x+jd\in A$, since all steps including zero traverse the coset $x+jG_q$ uniformly. Thus
+\[
+ q(q-1)\le k(q-1)|A|+Q(q\alpha-1)|A|.
+\]
+Using $q\alpha-1\le(q-1)\alpha$ and $|A|\le q\alpha$ gives $1\le k\alpha+Q\alpha^2$, as required.
+
+\section{Averaging in the multiplier recurrence}\label{rec}
+Following Meng~\cite[Lemma~2 and~\S2]{M}, we attach to a difference $d$ of two distinct vertices an index $j\in[n]$ and a sign $\varepsilon$ with $\varepsilon jd\in A$, using his exact multiplier ranges and sign conventions: in the interval we take the positive difference, allow only the positive sign ($\ell=1$), and use multipliers $1,\ldots,t$ ($n=t$); in the cyclic group either orientation of the difference is possible, both signs are allowed ($\ell=2$), and the multipliers come from $-r,\ldots,t-1-r$, giving $1\le j\le r$ ($n=r=\lfloor t/2\rfloor$).
+
+The following proposition converts any dense-progression or dense-coset guarantee into explicit upper bounds on $\SW(t)$ and $M(t)$, unifying the averaging step for parts~(1) and~(2) of Theorem~\ref{main}.
+
+\begin{proposition}\label{prop:hybrid}
+Let $t\ge 3$ and $W\ge 1$ be integers, let $c\ge 1$, and put $r=\lfloor t/2\rfloor$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item Suppose that for every integer $D\ge 1$ and every hitting set $A\subseteq[4t^2WD]$ there exist $a\in\Z$ and $w\in[tW]$ such that $\#\{0\le i<D : a+wi\in A\}>D/c$ (with positions outside $[4t^2WD]$ unmarked). Then
+\[
+ \SW(t)\le 4t^4W\left\lceil 3F(t,1,c(1+1/t))\right\rceil.
+\]
+\item Suppose that for every integer $q>t$ and every hitting set $A\subseteq G_q$ there exist $w\in[t]$ and a coset of $wG_q$ on which $A$ has relative density exceeding $1/c$. Then
+\[
+ M(t)\le 2t\,F(r,2,c).
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Assume $A$ is also sum-free. Call a subset $B$ of our auxiliary vertex set a set with available indices $S\subseteq[n]$ if no index outside $S$ works on any difference of its distinct vertices. Passing to any subset of $B$ preserves every earlier exclusion. Assume every such difference in the full vertex set has at least one working index. With no indices available, $|B|\le 1$. Suppose $P$ bounds the size of every such set with $s-1$ available indices. For $|S|=s\ge 1$, Meng's grouping argument~\cite[Lemma~2 and~\S2]{M} gives
+\[
+ |B|\le 1+\ell sP.
+\]
+Indeed, for nonempty $B$ fix a vertex (the least in an interval) and group the others by a choice of index and sign on differences taken from that vertex. Within each group, every previously excluded index remains excluded, and the chosen index is excluded with either sign since no difference of two marks can belong to $A$.
+
+We obtain a second estimate $|B|\le uP$ whenever, for any one $j\in S$, averaging over a common translate $z$ retains vertices $x\in B$ with $jx+z\in A$ at probability at least $1/u$. Each retained subset preserves all earlier exclusions and also excludes $j$ by the same difference argument.
+
+\paragraph{Interval vertices.}
+Put $u=c(1+1/t)$, $L=\lceil 3F(t,1,u)\rceil$, $D=t^2L$, and $N=4t^2WD$. Suppose $A$ is a sum-free hitting set on $[N]$. Take $a\in\Z$ and $w\in[tW]$ from the hypothesis of~(a), and use vertices $x=wi$ for $0\le i<L$. Every positive difference $d$ of two distinct vertices satisfies $td\le tw(L-1)\le t^2W(L-1)<WD<N$, so $d,2d,\ldots,td$ supplies a working index with $n=t$ and $\ell=1$.
+
+For $j\in S$ take $z=a+wh$ with $h$ uniform on the integers from $-j(L-1)$ to $D-1$. For each $i\in\{0,\ldots,L-1\}$, $ji+h$ ranges over an interval containing $0,\ldots,D-1$. Hence the retention probability exceeds
+\[
+ \frac{D/c}{D+j(L-1)}\ge\frac{1}{c(1+1/t)}=\frac{1}{u}.
+\]
+
+\paragraph{Cyclic vertices.}
+Orders $q\le t$ already satisfy $q\le 2t\,F(r,2,c)$ since $F(r,2,c)\ge 1$. Assume $q>t$. For every $d\ne 0$, the progression with coefficients $-r,\ldots,t-1-r$ times $d$ meets $A$. Since $0\notin A$, this gives a working index with $n=r$ and $\ell=2$. Take the subgroup $wG_q$ from the hypothesis of~(b) as the vertex set; it has size $q/\gcd(w,q)\ge q/t$. For $z$ uniform on the dense coset, adding $jx$ for $x\in wG_q$ preserves uniformity on that coset, even when $j$ is a nonunit. Thus $u=c$ works.
+
+\paragraph{Combining the estimates.}
+Starting with $1$, apply the grouping recurrence through $s=b=\min\{n,\lfloor u/\ell\rfloor\}$. Its value there is
+\[
+ \ell^b b!\sum_{i=0}^{b}\frac{1}{\ell^i i!}<\begin{cases}
+ 3b!&\text{if }\ell=1,\\
+ 2\cdot 2^b b!&\text{if }\ell=2.
+ \end{cases}
+\]
+Apply the averaging estimate $n-b$ more times. In the interval case this forces $L<3F(t,1,u)$, a contradiction, so $\SW(t)\le N=4t^4WL$. In the cyclic case it gives $q/t<2F(r,2,c)$, so $M(t)\le 2t\,F(r,2,c)$.
+\end{proof}
+
+Applying Proposition~\ref{prop:hybrid} with $W=1$ and $c=c_1=2(t+1)/3$ from Section~\ref{dense} immediately establishes the explicit bounds in Theorem~\ref{main}(1) for all $t\ge 3$. In both settings, for a general linear choice $c=\theta t+O(1)$ with $\theta\in(0,1)$ we have $u/\ell=\theta n+O(1)$ and $b=\theta n+O(1)$. By Stirling's formula,
+\[
+ \log\frac{F(n,\ell,u)}{\ell^n n!}
+ =\log\frac{b!}{n!}+(n-b)\log(u/\ell)
+ =n\log\theta+(1-\theta)n+O(1).
+\]
+The ceiling, polynomial prefactors, and fixed $W$ change the logarithmic comparisons with Meng's bounds by $O(\log t)$. For $\theta=2/3$ ($c_1=2(t+1)/3$) the linear coefficient is $\log(2/3)+1/3=-(\log(3/2)-1/3)$, completing part~(1) of Theorem~\ref{main}. For $\theta=3/5$ ($c_2=3t/5$) the coefficient is $\log(3/5)+2/5=-(\log(5/3)-2/5)$, which improves strictly on part~(1) since $\log(10/9)>1/15$. Sections~\ref{sec:weights} and~\ref{sec:div-density} verify the density hypotheses of Proposition~\ref{prop:hybrid} for $c_2=3t/5$ and $W=30^{K-1}$ when $t\ge 200{,}000$; Sections~\ref{sec:poly-cyclic} and~\ref{sec:sixteen} then use whole-group cyclic density bounds to apply the same grouping and translate-averaging argument directly on $G_q$ (without passing to a subgroup of index at most $t$), establishing parts~(3) and~(4) of Theorem~\ref{main}.
+
+\section{An inequality for weights decreasing along divisibility}\label{sec:weights}
+The next lemma measures the loss incurred by placing weight on long gaps when the same weight must also be available on shorter ones.
+
+\begin{lemma}\label{lem:weighted}
+Let $t\ge 1$ be an integer. Suppose $0\le p_j\le 1$ for $1\le j\le t$ and $p_{aj}\le p_j$ whenever $a\in\{2,3,5\}$ and $aj\le t$. Then
+\[
+ \sum_{j=1}^t(j-t/2)p_j\ \le\ \frac{183}{3080}t^2+36t.
+\]
+\end{lemma}
+\begin{proof}
+Write $j=hs$ uniquely with $\gcd(h,30)=1$ and $s\in\mathcal S=\{2^i3^k5^l:i,k,l\ge 0\}$, with integer exponents. Fix $h$, set $T=t/h$, and put $z_s=p_{hs}$ for $s\le T$. If $b\mid a$ in this list then $z_a\le z_b$.
+
+\paragraph{Large cutoffs.}
+We claim that
+\begin{equation}\label{eq:tail}
+ \sum_{\substack{s\in\mathcal S\\s\le T}}(2s-T)z_s\le 0 \qquad(T\ge 12).
+\end{equation}
+First restrict the sum to powers of three. It is nonpositive for $T\ge 9$. Indeed the average of $1,3,\ldots,3^k$ with $3^k\le T<3^{k+1}$ is
+$(3^{k+1}-1)/(2(k+1))\le T/2$, since $k\ge 2$. Every shorter prefix has smaller average. The decreasing weights are a nonnegative combination of prefix indicators.
+
+Next restrict to odd $s$ in $\mathcal S$. For $9\le T<45$ use the first block of Table~\ref{tab:transfers}. For $T\ge 45$ the terms not divisible by five are the powers of three. The remaining sum is five times the odd sum at cutoff $T/5$ with weights $z_{5s}$, which inherit the same inequalities. Induction proves the odd case for $T\ge 9$.
+
+For the full sum, the second block covers $12\le T<24$. For $T\ge 24$ split into odd and even terms. The even contribution is twice the sum at $T/2$ with weights $z_{2s}$. This proves~\eqref{eq:tail} by induction.
+
+\paragraph{Reading the table.}
+In each row take all allowed $s\le m$ and begin with coefficient $2s-P$ on $z_s$. An entry $a:(b,u)$ subtracts $u$ from the coefficient at $a$ and adds it at $b$. The destination divides the source, so the weighted sum can only increase. A list after $a$ denotes several such transfers. In every row all final coefficients are nonpositive; every entry is a direct linear inequality suitable for inspection. For example, at $m=P=12$ the positive coefficients on $8,9,10,12$ are $4,6,8,12$, and the transfers exactly fill the deficits at $1,2,3,4,5$. In the first two blocks $P=m$, so taking $m$ to be the largest allowed $s\le T$ also proves the inequality at $T$.
+
+\begin{table}[ht]
+\centering
+\caption{Transfers bounding the weighted sums. Each pair lists a divisor and the amount sent to it.}\label{tab:transfers}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{r|l}
+\toprule
+$m$& Transfers\\ \midrule
+& Odd products, $P=m$\\
+9 & $5:(1,1)\quad 9:(3,3)(1,6)$\\
+15& $9:(3,3)\quad 15:(5,5)(3,6)(1,4)$\\
+25& $15:(5,5)\quad 25:(5,10)(1,15)$\\
+27& $15:(5,3)\quad 25:(5,14)(1,9)\quad 27:(9,9)(3,18)$\\ \midrule
+& All products, $P=m$\\
+12& $8:(4,4)\quad 9:(3,6)\quad 10:(5,2)(1,6)\quad 12:(2,8)(1,4)$\\
+15& $8:(4,1)\quad 9:(3,3)\quad 10:(5,5)\quad 12:(2,9)\quad 15:(3,6)(1,9)$\\
+16& $9:(3,2)\quad 10:(5,4)\quad 12:(2,8)\quad 15:(3,8)(1,6)\quad 16:(4,8)(2,4)(1,4)$\\
+18& $10:(5,2)\quad 12:(4,6)\quad 15:(5,6)(3,6)\quad 16:(8,2)(4,4)(2,8)\quad 18:(6,6)(3,6)(2,6)$\\
+20& $12:(6,4)\quad 15:(5,10)\quad 16:(8,4)(4,8)\quad 18:(9,2)(3,14)\quad 20:(4,4)(2,16)$\\ \midrule
+& All products, $P=m+1$\\
+1 & None\\
+2 & $2:(1,1)$\\
+3 & $3:(1,2)$\\
+4 & $4:(2,1)(1,2)\quad 3:(1,1)$\\
+5 & $4:(2,2)\quad 5:(1,4)$\\
+6 & $5:(1,3)\quad 4:(2,1)\quad 6:(2,2)(3,1)(1,2)$\\
+8 & $5:(1,1)\quad 6:(3,3)\quad 8:(4,1)(2,5)(1,1)$\\
+9 & $6:(3,2)\quad 8:(4,2)(2,4)\quad 9:(3,2)(1,6)$\\
+10& $6:(2,1)\quad 8:(4,3)(2,2)\quad 9:(3,5)(1,2)\quad 10:(5,1)(2,4)(1,4)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Small cutoffs and summation.}
+For $1\le T<12$ the largest allowed $s\le T$ is some $m\in I=\{1,2,3,4,5,6,8,9,10\}$. By the last block in Table~\ref{tab:transfers},
+\[
+ \sum_{\substack{s\in\mathcal S\\s\le T}} (2s-T)z_s
+ \le (m+1-T)\sum_{s\le T,\,s\in\mathcal S} z_s\le m(m+1-T)_+,
+\]
+where $x_+=\max(x,0)$. Multiply by $h/2$ to recover the contribution of $h$. Thus the contribution divided by $t$ is bounded by $\sum_{m\in I} f_m(h/t)$, with
+\[
+ f_m(x)=\begin{cases}m((m+1)x-1)/2 & 1/(m+1)<x\le 1/m,\\
+ 0 & \text{otherwise}.\end{cases}
+\]
+Indeed $m\le T$ gives $h/t\le 1/m$. Each function rises to $1/2$ and has integral $1/(4m(m+1))$. In each of the eight reduced residue classes modulo $30$, an interval of length $L$ contains at most $tL/30+1$ points of the form $h/t$. Apply this to the superlevel intervals of $f_m$ and integrate in height from $0$ to $1/2$. This bounds the left side of the lemma by
+\[
+ t\sum_{m\in I}\left(\frac{8t}{30}\frac{1}{4m(m+1)}+4\right)
+ =\frac{t^2}{15}\left(\frac{10}{11}-\frac{1}{56}\right)+36t
+ =\frac{183}{3080}t^2+36t. \qedhere
+\]
+\end{proof}
+
+\section{First returns at different steps}\label{sec:div-density}
+In this section take $t\ge 200{,}000$ and $K=4096$, $W=30^{K-1}$, $c_2=3t/5$ as in Theorem~\ref{main}(2). We verify the two density hypotheses of Proposition~\ref{prop:hybrid} with threshold $1/c_2=5/(3t)$. Sum-freeness is unnecessary here.
+
+\paragraph{Interval.}
+Take any integer $D\ge 1$, put $N=4t^2WD$, and let $A\subseteq[N]$ be a hitting set. Let $H$ be the largest number of marks in a list $a+wi$, $0\le i<D$, over $a\in\Z$ and $w\in[tW]$, with positions outside $[N]$ unmarked. With $\alpha=H/D$ we have $|A|\le\alpha N$ by partitioning $[N]$ into blocks of length $D$.
+
+Use the box of scales
+\[
+ \mathcal B=\{2^i3^k5^l: 0\le i,k,l<K\}.
+\]
+For each scale $b\in\mathcal B$, test successive steps $d=be$ for $1\le e\le D$. At each step read the $d$ residue classes in increasing order, and count a gap of length $j$ from $x\in A$ when $x+jd$ is the next mark in the class. Each class has at least $4t^2$ positions, so it has a mark and loses at most $t-1$ positions at either end. All gaps have length at most $t$. In a class of size $m$ the gaps have total length at least $m-(2t-1)$. Summing as in the proof of Lemma~\ref{gaps}, the counts $G_j(b)$ over all $1\le e\le D$ satisfy
+\[
+ \sum_{j=1}^t G_j(b)\le D|A|,\qquad
+ \sum_{j=1}^t jG_j(b)\ge D(N-2tWD).
+\]
+For fixed $x,j,b$, as $e$ varies over $1,\ldots,D$, the possible endpoints $x+jbe$ form a $D$-term progression of step $jb\le tW$. Thus $g_j(b)=G_j(b)/(H|A|)$ belongs to $[0,1]$.
+
+If $a\in\{2,3,5\}$, $aj\le t$, and $ab\in\mathcal B$, then
+\[
+ g_{aj}(b)\le g_j(ab).
+\]
+Indeed, a length-$aj$ gap at step $be$ yields a length-$j$ gap at step $abe$ by reading every $a$th position. Its starting mark $x$ and parameter $e$ are unchanged, giving an injection. Average over $b\in\mathcal B$ and write $p_j$ for the mean of $g_j(b)$. Multiplication by $a$ misses only one face of the box of exponents (one face lost per prime $a\in\{2,3,5\}$), so $p_{aj}\le p_j+1/K$.
+
+To recover exact monotonicity, let $\mathcal S=\{2^i3^k5^l:i,k,l\ge 0\}$ as in Lemma~\ref{lem:weighted} and take
+\[
+ p'_j=\min\{p_d:d\mid j,\ j/d\in\mathcal S\}.
+\]
+The set of candidates can only grow when $j$ is multiplied by $2,3$, or $5$. Iterating the preceding inequality gives
+\[
+ 0\le p_j-p'_j\le \frac{\nu_2(j)+\nu_3(j)+\nu_5(j)}{K},
+\]
+where $\nu_p(j)$ is the exponent of $p$ in $j$. Since $\sum_{j\le t}\nu_p(j)\le t/(p-1)$ and $j-t/2\le t/2$, Lemma~\ref{lem:weighted} applied to $p'_j$ gives
+\[
+ \sum_{j=1}^t(j-t/2)p_j
+ \le \left(\frac{183}{3080}+\frac{36}{t}+\frac{7}{8K}\right)t^2.
+\]
+Subtract $t/2$ times the number of gaps from their total length and average over $b\in\mathcal B$. Divide by $DN$ and use $H=\alpha D$, $|A|\le\alpha N$. We obtain
+\begin{equation}\label{eq:densityineq}
+ 1-\frac{1}{2t}\le\frac{t\alpha}{2}
+   +\left(\frac{183}{3080}+\frac{36}{t}+\frac{7}{8K}\right)t^2\alpha^2.
+\end{equation}
+For $t\ge 200{,}000$ and $K=4096$, the parenthesis is less than $599/10{,}000$. If $\alpha\le 5/(3t)$ then the right side is less than $5/6+(599/10{,}000)(25/9)<1-1/400{,}000$, a contradiction. Thus $\alpha>1/c_2$.
+
+\paragraph{Cyclic group.}
+Let $q>t$ and let $A$ be a hitting set in $G_q$. Let $\alpha$ be its largest relative density on a coset of $jG_q$ over $1\le j\le t$. Taking $j=1$ includes the density of the whole group in this maximum, so in particular $|A|\le q\alpha$. If $q$ has a prime divisor $p\le 5$, each coset of the subgroup of order $p$ contains a mark, by using a generator of that subgroup; hence $|A|/q\ge 1/p$, and taking $j=1$ gives $\alpha\ge |A|/q\ge 1/p>1/c_2$.
+
+Otherwise $\gcd(q,30)=1$. For each nonzero step $d$ count the first positive return to $A$ from each mark. Every cycle of addition by $d$ contains a mark, and a single mark on a cycle contributes one gap of the full cycle length. Write $G_j$ for the total number of gaps of length $j$ over all $q-1$ nonzero steps. As in the cyclic consequence of Section~\ref{dense}, we have
+\[
+ \sum_{j=1}^t G_j=(q-1)|A|,\qquad
+ \sum_{j=1}^t jG_j=q(q-1),\qquad
+ G_j\le(q\alpha-1)|A|.
+\]
+For the last bound, as $d$ runs over all residues, $x+jd$ covers $x+jG_q$ uniformly; for $x\in A$ we subtract the zero step, retaining nonzero returns to $x$.
+
+Multiplication of $d$ by $a\in\{2,3,5\}$ is now bijective. Reading every $a$th position of a gap yields $G_{aj}\le G_j$ for $aj\le t$. Apply Lemma~\ref{lem:weighted} with $p_j=G_j/((q-1)\alpha|A|)$, using $q\alpha-1\le(q-1)\alpha$. The same subtraction gives~\eqref{eq:densityineq} with left side $1$ and without the term $7/(8K)$. Hence $\alpha>1/c_2$ here too.
+
+Applying Proposition~\ref{prop:hybrid} with $W=30^{K-1}$ and $c=c_2=3t/5$ completes the proof of Theorem~\ref{main}(2).
+
+\section{Polynomial identity, cyclic hitting density, and the improved cyclic bound}\label{sec:poly-cyclic}
+We now turn to the polynomial method in cyclic groups to prove Theorem~\ref{hit} and deduce the sharper cyclic bound in Theorem~\ref{main}(3). Step zero is exceptional in the definition of a cyclic hitting set; removing it with a single linear factor lets us treat every start and step simultaneously, including nonunit steps at composite orders.
+
+\begin{lemma}\label{grid}
+Let $q=p^k$ with $p$ prime and $k\ge 1$. Let $S$ be a nonempty list of residues modulo $q$ and let $A\subseteq G_q$ have size $n$. Suppose $A$ meets $u+dS$ for every $u\in G_q$ and $d\in G_q\setminus\{0\}$. Then
+\begin{equation}\label{identity}
+ y\prod_{s\in S}(x+sy)^n=0\quad\text{in }\F_p[x,y]/(x^q,y^q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use representatives from $0$ through $q-1$. Form the polynomial
+\[
+ P(X,Y,Z)=(Y-1)\prod_{s\in S}\prod_{a\in A}(XY^s-Z^a)
+ \quad\text{in }\Z[X,Y,Z].
+\]
+For each primitive complex $q$th root $\zeta$ we have $P(\zeta^u,\zeta^d,\zeta)=0$ for all $u,d$. If $d=0$ the first factor vanishes. Otherwise some $u+ds$ equals a member of $A$ modulo $q$.
+
+Reduce the exponents of $X$ and $Y$ modulo $q$, collecting like terms. At $Z=\zeta$ the resulting polynomial in $X,Y$ has degree below $q$ in each variable and vanishes on the full grid of $q$th roots. It is zero by univariate interpolation twice. Each of its coefficients in $\Z[Z]$ thus vanishes at every primitive $q$th root. These are exactly the simple roots of the monic polynomial
+\[
+ \frac{Z^q-1}{Z^{q/p}-1}=\sum_{i=0}^{p-1}Z^{iq/p}.
+\]
+Monic division in $\Z[Z]$ shows that this polynomial divides each coefficient. At $Z=1$ every coefficient is therefore divisible by $p$.
+
+In characteristic $p$ substitute $X=1+x$ and $Y=1+y$. Since $(1+x)^q=1+x^q$ and likewise for $y$, reducing the exponents has no effect in the quotient in~\eqref{identity}. Thus $P(1+x,1+y,1)$ is zero there. Its component of degree $1+n|S|$ is precisely the left side of~\eqref{identity}, since each factor contributes its linear part. The ideal $(x^q,y^q)$ is homogeneous, so this component vanishes as claimed.
+\end{proof}
+
+\begin{lemma}\label{prime}
+Let $S,A\subseteq\F_p$ have sizes $b,c$ with $1\le b,c<p$. Suppose every invertible affine image of $S$ meets $A$. Then
+\[
+ bc+\min(b,c)\ge 2p.
+\]
+\end{lemma}
+\begin{proof}
+Taking translations alone gives $S-A=\F_p$, so $m=bc\ge p$ and $b,c\ge 2$. Translate $S$ to contain zero, which preserves the hypothesis. Let
+\[
+ g(z)=\prod_{s\in S}(1+sz).
+\]
+This polynomial has $b-1$ distinct simple roots. The coefficient of $z^j$ in $g^c$ is the coefficient of $x^{m-j}y^{j+1}$ in the product of Lemma~\ref{grid}. For $m-p+1\le j\le p-2$ both exponents are below $p$, so this coefficient is zero.
+
+Suppose $m+b<2p$. Write $g^c=L+z^{p-1}H$, where $\deg L\le m-p$ and $L(0)=1$. The identity $g(g^c)'=cg'g^c$ shows that $gL'-cg'L$ is divisible by $z^{p-2}$. Its degree is at most $m-p+b-2<p-2$, so it vanishes. At a simple root $\alpha$ of $g$ write $g=(z-\alpha)g_0$, $L=(z-\alpha)^e L_0$, with $g_0(\alpha)L_0(\alpha)\ne 0$. The coefficient of $(z-\alpha)^e$ in $gL'-cg'L$ is $(e-c)g_0(\alpha)L_0(\alpha)$. Hence $e\equiv c\pmod p$ and $e\ge c$. This forces $\deg L\ge(b-1)c=m-c>m-p$, a contradiction. Thus $m+b\ge 2p$. Inverting the affine maps interchanges $S$ and $A$, giving $m+c\ge 2p$ as well.
+\end{proof}
+
+For $2\le t<p$ a hitting set of size $n$ modulo $p$ therefore satisfies
+\begin{equation}\label{primet}
+ tn+\min(t,n)\ge 2p.
+\end{equation}
+Take $S=\{0,\ldots,t-1\}$ and use Lemma~\ref{prime} if $n<p$. For $n=p$ the inequality is immediate.
+
+\begin{lemma}\label{square}
+For a prime $p$ and $p\le t<2p$ we have $t\,\tau(p^2,t)\ge 2p^2-p$.
+\end{lemma}
+\begin{proof}
+Let $n$ be the size of a hitting set. Step $p$ requires a mark in each of the $p$ residue classes modulo $p$, whence $n\ge p$. In~\eqref{identity} take $S=\{0,\ldots,t-1\}$. We can extract the factor
+\[
+ \prod_{s=0}^{p-1}(x+sy)^p=(x^p-xy^{p-1})^p=x^{p^2}-x^p y^{p^2-p}.
+\]
+The first equality follows by homogenizing the factorization of $x^p-x$ over $\F_p$. The remaining product, apart from $y$, is monic in $x$ of degree $nt-p^2$. Modulo $x^{p^2}$ the coefficient of $y^{p^2-p+1}$ is therefore $-x^{nt-p^2+p}$. If $nt<2p^2-p$ this term survives both truncations, contradicting~\eqref{identity}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{hit}]
+At $t=p$, Lemma~\ref{square} gives the lower bound $\tau(p^2,p)\ge 2p-1$. Conversely, taking all $p$ multiples of $p$ together with one point from each other residue class modulo $p$ yields a hitting set of size $2p-1$: a unit step visits all $p$ residue classes in $p$ terms, while a nonzero step divisible by $p$ traverses one entire residue class. This gives an independent proof of the known equality $\tau(p^2,p)=2p-1$ of Halbeisen and Halbeisen~\cite[Theorem~2.5]{H}, including at $p=2$.
+
+For the general density bound, every divisor $m\ge 2$ of $q$ gives an order-$m$ subgroup of $G_q$. Each coset, identified with $G_m$ via $i\mapsto u+i(q/m)$, inherits the hitting property, since nonzero steps in $G_m$ map to nonzero steps in $G_q$ and translation within cosets preserves the hitting condition. A density lower bound on every coset passes to the whole group $G_q$:
+\begin{itemize}[leftmargin=1.5em]
+\item If $q$ has a prime divisor $p\le (t+1)/2$, every order-$p$ coset contains a mark, giving density at least $1/p\ge 2/(t+1)$.
+\item If $q$ has a prime divisor $p>t$, equation~\eqref{primet} gives $(t+1)n\ge 2p$ for the mark count $n$ on each order-$p$ coset, giving density at least $2/(t+1)$.
+\item If $q$ is divisible by $p^2$ for a prime $p$ in $((t+1)/2,t]$, Lemma~\ref{square} gives density at least $(2-1/p)/t\ge 2/(t+1)$ on every order-$p^2$ coset.
+\end{itemize}
+Every remaining modulus $q\ge 2$ is squarefree with all prime divisors in $((t+1)/2,t]$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}\textup{(3)}]
+Let $A\subseteq G_q$ be a sum-free hitting set for $t$-term progressions of nonzero step. If $q$ is among the possible exceptions in Theorem~\ref{hit}, its prime factors are distinct odd primes in an interval of length less than $t/2$; there are at most $t/4+1$ such primes, so $q\le t^{t/4+1}$.
+
+Otherwise Theorem~\ref{hit} gives whole-group density $|A|/q\ge 1/C$ with $C=(t+1)/2$. We combine Meng's signed grouping~\cite[Lemma~2 and~\S2]{M} with the translate-averaging step of Section~\ref{rec} directly on the entire vertex set $G_q$ (rather than a proper subgroup $wG_q$). For any $d\ne 0$, the progression with coefficients $-r,\ldots,t-1-r$ meets $A$; since $0\notin A$, some $j\in\{1,\ldots,r\}$ works, meaning $jd\in A$ or $-jd\in A$. Say $B\subseteq G_q$ has available indices $S\subseteq\{1,\ldots,r\}$ if no index outside $S$ works on any difference of two distinct points of $B$. With $S=\emptyset$, $|B|\le 1$.
+
+Suppose $|S|=s\ge 1$ and $K$ bounds the size of every subset with $s-1$ available indices. Meng's grouping argument (Section~\ref{rec} with $\ell=2$) gives $|B|\le 1+2sK$. On the other hand, fixing any $j\in S$ and choosing $z\in G_q$ uniformly at random, retaining all $x\in B$ with $jx+z\in A$ keeps each point with probability $|A|/q\ge 1/C$, regardless of whether $j$ is invertible modulo $q$. By sum-freeness of $A$, each retained subset excludes $j$ as well as all previously excluded indices, so $|B|\le CK$.
+
+Put $b=\lfloor C/2\rfloor\le r$. Starting from $1$, applying grouping through $s=b$ gives
+\[
+ 2^b b!\sum_{i=0}^b\frac{1}{2^i i!}<2\cdot 2^b b!.
+\]
+Applying the averaging step for the remaining $r-b$ indices yields
+\[
+ q\le 2\cdot 2^b b!\,C^{r-b}=2\prod_{s=1}^r\min(2s,C)=2F(r,2,C).
+\]
+Combining the two cases gives $M(t)\le B(t)$. Since $b=r/2+O(1)$ and $C/2=b+O(1)$, Stirling's formula yields
+\[
+ \log\frac{2\cdot 2^b b!\,C^{r-b}}{2^{r+1}r!}
+ =r\log(b/r)+r-b+O(\log t)
+ =-(\log 2-1/2)r+O(\log t).
+\]
+The logarithm of the second entry in $B(t)$ is $(t/2)\log t+O(t)$, whereas the first has logarithm $(t/4+1)\log t$, so the second entry dominates for large $t$. This proves Theorem~\ref{main}(3).
+\end{proof}
+
+\section{The cyclic bound at length sixteen}\label{sec:sixteen}
+We now take $t=16$. Version~1 established $M(16)\le 4{,}113{,}191$ using Pollard's theorem~\cite{P} together with a two-state grouping recurrence for the final multiplier $8$, and version~2 lowered this to $1{,}857{,}683$ by gap divisibility on cosets. Here we retain the same two-state recurrence and replace the coset density argument with a finite polynomial-coefficient calculation from Lemma~\ref{grid}, lowering the bound to $M(16)\le 1{,}525{,}346$.
+
+\subsection*{A finite coefficient calculation}
+Set $C_*=89/11$. For a divisor $m\ge 2$ of $q$ we seek at least $m/C_*$ marks in each order-$m$ coset. Using the strict inequality $n<11m/89$ before rounding, put
+\[
+ n_m=\left\lfloor\frac{11m-1}{89}\right\rfloor.
+\]
+It suffices to exclude hitting sets of size $n_m$ on $G_m$, since adding marks preserves the hitting property. We use no sum-free restriction on these translated cosets.
+
+For a prime $p\le 7$, one mark in each order-$p$ coset already gives density at least $1/p>1/C_*$. For a prime $p\ge 17$, equation~\eqref{primet} would require $16(n_p+1)\ge 2p$, i.e., $8(n_p+1)\ge p$. Since $n_p<11p/89$, this implies $p<712$. Writing an odd prime $p\ge 17$ as $p=8k+h$ with $h\in\{1,3,5,7\}$, we have $n_p\le(11(8k+h)-1)/89$, so the condition $8(n_p+1)\ge p$ is equivalent to $k<11h$, or $p<89h$. In the residue class $h=1$ this selects precisely the three primes $17, 41, 73$. In the classes $h=3,5,7$ it selects $13, 21,$ and $27$ primes respectively ($61$ primes in all), each using $j=p-3$ in Table~\ref{tab:sixteen}. The prime list up to $712$ can be verified by trial division through $26$. The five prime-square rows in Table~\ref{tab:sixteen} correspond to $p=11, 13, 17, 41, 73$.
+
+For each row of Table~\ref{tab:sixteen}, let $m=p$ or $p^2$ ($m\ge 2$) and $n=n_m$. The sixteen odd coefficients from $-15$ to $15$ form an arithmetic progression of step two; for odd $m$, multiplying a nonzero step by two keeps it nonzero, so we may take $S=\{-15,-13,\ldots,15\}$ in Lemma~\ref{grid}. For even $j$, the coefficient of $x^{16n-j}y^{j+1}$ in~\eqref{identity} is
+\[
+ c=[z^{j/2}]\prod_{a\in\{1,3,\ldots,15\}}(1-a^2 z)^n \pmod p.
+\]
+Every row in Table~\ref{tab:sixteen} satisfies $0\le 16n-j<m$ and $0\le j\le m-2$ with $c\not\equiv 0\pmod p$, contradicting~\eqref{identity}. For direct reproducibility, initialize $h_0=1$ and $h_i=0$ for $1\le i\le j/2$; for each odd $a$ from $1$ to $15$, form the binomial coefficients $\binom{n}{k}$ over the integers before reducing modulo $p$ and replace the entries simultaneously by
+\[
+ h_i^{\mathrm{new}}=\sum_{k=0}^{\min(i,n)}\binom{n}{k}(-a^2)^k h_{i-k}\pmod p.
+\]
+The final value $h_{j/2}$ reproduces the displayed residue $c$.
+
+\begin{table}[ht]
+\centering
+\caption{The $66$ finite-field coefficient checks excluding hitting sets of size $n_m$ on $G_m$ for $t=16$ ($61$ prime rows and $5$ prime-square rows).}\label{tab:sixteen}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrr@{\qquad}rrrr@{\qquad}rrrr}
+\toprule
+$m$ & $n$ & $j$ & $c$ & $m$ & $n$ & $j$ & $c$ & $m$ & $n$ & $j$ & $c$\\
+\midrule
+19 & 2 & 16 & 7 & 151 & 18 & 148 & 117 & 317 & 39 & 314 & 272\\
+23 & 2 & 20 & 8 & 157 & 19 & 154 & 85 & 349 & 43 & 346 & 172\\
+29 & 3 & 26 & 12 & 163 & 20 & 160 & 47 & 359 & 44 & 356 & 281\\
+31 & 3 & 28 & 10 & 167 & 20 & 164 & 9 & 367 & 45 & 364 & 96\\
+37 & 4 & 34 & 4 & 173 & 21 & 170 & 130 & 373 & 46 & 370 & 105\\
+43 & 5 & 40 & 2 & 179 & 22 & 176 & 95 & 383 & 47 & 380 & 227\\
+47 & 5 & 44 & 38 & 181 & 22 & 178 & 43 & 389 & 48 & 386 & 95\\
+53 & 6 & 50 & 52 & 191 & 23 & 188 & 188 & 397 & 49 & 394 & 396\\
+59 & 7 & 56 & 27 & 197 & 24 & 194 & 61 & 421 & 52 & 418 & 112\\
+61 & 7 & 58 & 23 & 199 & 24 & 196 & 65 & 431 & 53 & 428 & 419\\
+67 & 8 & 64 & 60 & 211 & 26 & 208 & 70 & 439 & 54 & 436 & 206\\
+71 & 8 & 68 & 3 & 223 & 27 & 220 & 201 & 463 & 57 & 460 & 182\\
+79 & 9 & 76 & 55 & 227 & 28 & 224 & 49 & 479 & 59 & 476 & 343\\
+83 & 10 & 80 & 40 & 229 & 28 & 226 & 181 & 487 & 60 & 484 & 294\\
+101 & 12 & 98 & 77 & 239 & 29 & 236 & 29 & 503 & 62 & 500 & 20\\
+103 & 12 & 100 & 91 & 251 & 31 & 248 & 10 & 599 & 74 & 596 & 155\\
+107 & 13 & 104 & 78 & 263 & 32 & 260 & 184 & 607 & 75 & 604 & 304\\
+109 & 13 & 106 & 97 & 269 & 33 & 266 & 92 & 121 & 14 & 118 & 1\\
+127 & 15 & 124 & 92 & 271 & 33 & 268 & 6 & 169 & 20 & 166 & 2\\
+131 & 16 & 128 & 75 & 277 & 34 & 274 & 156 & 289 & 35 & 272 & 15\\
+139 & 17 & 136 & 109 & 293 & 36 & 290 & 218 & 1681 & 207 & 1672 & 14\\
+149 & 18 & 146 & 4 & 311 & 38 & 308 & 310 & 5329 & 658 & 5272 & 35\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+It follows that any hitting set $A\subseteq G_q$ satisfies $|A|/q\ge 1/C_*$ unless $q$ divides
+\[
+ Q=11\cdot 13\cdot 17\cdot 41\cdot 73=7{,}275{,}983.
+\]
+Indeed, every other prime divisor gives the required density, as does the square of any of these five primes. Every proper divisor of $Q$ is at most $661{,}453$. We now resume the sum-free hypothesis on $A$ (hitting alone would not exclude $Q$): the order $Q$ itself is divisible by $17$, so Theorem~\ref{hit} gives $|A|/Q\ge 2/17$, and the grouping-and-averaging estimate in the proof of Theorem~\ref{main}(3) with $r=8$, $b=4$, and $C=17/2$ yields $Q\le 2\cdot 2^4\cdot 4!\,(17/2)^4<7{,}275{,}983$, a contradiction.
+
+\subsection*{Using the last multiplier}
+We now apply the two-state grouping recurrence for the final multiplier $8$ from versions~1 and~2. For a sum-free hitting set $A\subseteq G_q$, the indices $1,\ldots,7$ are ordinary. If neither sign works at any ordinary index on a difference $d\ne 0$, then \emph{both} $8d$ and $-8d$ must lie in $A$, by testing the two coefficient intervals $[-7,8]$ and $[-8,7]$. Giving priority to the seven ordinary indices in grouping from a fixed vertex, all remaining vertices can form a single group using positive sign at index $8$ (excluding $8$ within that group).
+
+Let $U_s$ and $V_s$ bound the sizes of subsets with $s$ ordinary indices available and index $8$ excluded or available, respectively. Then $U_0=1$ and $V_0=2$ suffice, since the single group in the latter case excludes every index. When $|A|/q\ge 1/C_*$, grouping and whole-group averaging (using non-strict density and ordinary floors) give, for $1\le s\le 7$,
+\begin{align*}
+ U_s&=\min\{1+2sU_{s-1},\lfloor C_*U_{s-1}\rfloor\},\\
+ V_s&=\min\{1+2sV_{s-1}+U_s,\lfloor C_*V_{s-1}\rfloor,\lfloor C_*U_s\rfloor\}.
+\end{align*}
+In the second line one may average at an ordinary index or at index $8$; the latter eliminates index $8$ and leaves $s$ ordinary indices. Evaluating these steps yields
+\[
+\begin{array}{c|rrrrrrrr}
+ s&0&1&2&3&4&5&6&7\\ \hline
+ U_s&1&3&13&79&633&5{,}121&41{,}433&335{,}230\\
+ V_s&2&8&46&356&2{,}880&23{,}301&188{,}526&1{,}525{,}346
+\end{array}
+\]
+Thus $q\le V_7=1{,}525{,}346$ in the density case, while all proper divisors of $Q$ are at most $661{,}453<V_7$. This completes the proof of Theorem~\ref{main}(4). For comparison, Meng's recurrence $K_0=1$, $K_s=1+2sK_{s-1}$ gives $K_8=17{,}017{,}969$, version~1 gave $4{,}113{,}191$, and version~2 gave $1{,}857{,}683$. No exact value at length sixteen follows for either the cyclic or the interval problem.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{B} K.~Buehler, \emph{Schur--van der Waerden numbers: certified values through length 12}, 2026, \url{https://hexagonmath.org/2612.08628v1}
+\bibitem{G} D.~Goel, \emph{A Computation Gives 350, 379, and 576 for the Schur--van der Waerden Numbers at Lengths 13, 14, and 15}, version~2, 2026, \url{https://doi.org/10.5281/zenodo.25746341}
+\bibitem{H} L.~Halbeisen and S.~Halbeisen, \emph{Avoiding arithmetic progressions in cyclic groups}, Elem. Math. \textbf{60} (2005), 114--123, \url{https://doi.org/10.4171/EM/16}
+\bibitem{K} S.~Korsky, \emph{Hitting arithmetic progressions at the square-root scale}, version~2, 2026, \url{https://arxiv.org/abs/2606.01780v2}
+\bibitem{M} Z.~Meng, \emph{How large can a Schur--van der Waerden modulus be?}, 2026, \url{https://hexagonmath.org/2612.09092v1}
+\bibitem{P} J.~M.~Pollard, \emph{A generalisation of the theorem of Cauchy and Davenport}, J. London Math. Soc. (2) \textbf{8} (1974), 460--462, \url{https://doi.org/10.1112/jlms/s2-8.3.460}
+\end{thebibliography}
+
+\end{document}
